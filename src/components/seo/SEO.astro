@@ -34,7 +34,25 @@ const canonicalURL = canonical
   : new URL(Astro.url.pathname, Astro.site);
 
 // Dynamic OG image path (or explicit override if `image` was provided)
-const dynamicOgPath = `/og${canonicalURL.pathname.replace(/\/$/, '')}.png`;
+const path = canonicalURL.pathname.replace(/\/$/, '') || '/';
+const supportedPages = new Set([
+  '/',
+  '/about',
+  '/work',
+  '/lab',
+  '/writing',
+  '/technology',
+  '/now',
+  '/open-source',
+  '/media',
+  '/contact',
+  '/search',
+]);
+const isContentDetail = /^\/(work|writing|lab)\/(?!category\/|tag\/)[^/]+$/.test(path);
+const dynamicOgPath =
+  path === '/' || (!supportedPages.has(path) && !isContentDetail)
+    ? '/og/index.png'
+    : `/og${path}.png`;
 const ogImageURL = image ? new URL(image, Astro.site) : new URL(dynamicOgPath, Astro.site);
 
 // Build the full structured-data graph for this page
@@ -44,8 +62,10 @@ const baseGraph = graph(personSchema(), websiteSchema(), organizationSchema(), .
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
-{!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
+<meta
+  name="robots"
+  content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+/>
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
@@ -79,4 +99,4 @@ const baseGraph = graph(personSchema(), websiteSchema(), organizationSchema(), .
 <meta name="msvalidate.01" content="36B59C8C06B4ED3CBBC7BB97D82AB324" />
 
 <!-- JSON-LD structured data -->
-<script type="application/ld+json" set:html={JSON.stringify(baseGraph)} />
+<script type="application/ld+json" set:html={JSON.stringify(baseGraph).replace(/</g, '\\u003c')} />

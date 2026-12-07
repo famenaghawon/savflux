@@ -11,10 +11,10 @@
   <rect x="80" y="80" width="40" height="40" rx="10" fill="#151C4F" stroke="#2A3252" stroke-width="1"/>
   <text x="100" y="107" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="16" fill="#00D9FF">SF</text>
   <text x="140" y="107" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="22" fill="#F5F7FA" letter-spacing="-0.02em">SAVFLUX</text>
-  <text x="80" y="320" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="68" fill="#F5F7FA" letter-spacing="-0.03em">Where ideas become</text>
-  <text x="80" y="400" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="68" fill="#F5F7FA" letter-spacing="-0.03em">technology.</text>
-  <text x="80" y="480" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="24" fill="#9AA4B2">Technology Lab by Freedom Evbakoe Amenaghawon</text>
+  <text x="80" y="320" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="68" fill="#F5F7FA" letter-spacing="-0.03em">I build systems that make</text>
+  <text x="80" y="400" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="68" fill="#F5F7FA" letter-spacing="-0.03em">business work better.</text>
+  <text x="80" y="480" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="24" fill="#9AA4B2">Freedom Evbakoe Amenaghawon · Founder & Systems Builder</text>
   <line x1="80" y1="510" x2="1120" y2="510" stroke="#1E2540"/>
-  <text x="80" y="560" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="17" fill="#9AA4B2">Technology Lab by Freedom Evbakoe Amenaghawon</text>
+  <text x="80" y="560" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="17" fill="#9AA4B2">The personal technology lab of Freedom Evbakoe Amenaghawon</text>
   <text x="1120" y="560" text-anchor="end" font-family="JetBrains Mono, monospace" font-weight="400" font-size="17" fill="#5C6577">savflux.com</text>
 </svg>

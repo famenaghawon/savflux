@@ -4,6 +4,7 @@ import Container from '@/components/primitives/Container.astro';
 import Section from '@/components/primitives/Section.astro';
 import Grid from '@/components/primitives/Grid.astro';
 import Stack from '@/components/primitives/Stack.astro';
+import VentureIntro from '@/components/layout/VentureIntro.astro';
 import ExperimentCard from '@/components/content/ExperimentCard.astro';
 import { getCollection } from 'astro:content';
 
@@ -26,17 +27,14 @@ const statusLegend = [
   description="Experiments, prototypes, and ideas in progress. Software, AI, data, and research."
   canonical="/lab/"
 >
+  <VentureIntro
+    eyebrow="SAVFLUX LAB / 03"
+    title="Questions worth exploring."
+    description="The lab is a space for ideas, research and prototypes. Each experiment is documented at its current stage—not presented as a finished product."
+    index="03"
+  />
   <Section spacing="md">
     <Container>
-      <Stack gap="md">
-        <span class="eyebrow">Savflux Lab</span>
-        <h1>Experiments in progress.</h1>
-        <p class="lead">
-          Ideas don't have to be finished to be worth documenting. Every entry here is marked by its
-          actual status — not dressed up to look more complete than it is.
-        </p>
-      </Stack>
-
       <Stack direction="horizontal" gap="sm" wrap class="status-legend">
         {statusLegend.map((s) => (
           <span class="legend-item">
@@ -83,7 +81,7 @@ const statusLegend = [
     font-size: var(--fs-xs);
     letter-spacing: var(--ls-wide);
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
   }
 
   .legend-dot {

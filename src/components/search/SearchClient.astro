@@ -28,7 +28,6 @@ const { class: className = '' } = Astro.props;
       class="search__input"
       placeholder="Search projects, articles, experiments…"
       aria-label="Search"
-      autofocus
       data-search-input
     />
     <kbd class="search__kbd" aria-hidden="true">
@@ -99,7 +98,7 @@ const { class: className = '' } = Astro.props;
     font-size: var(--fs-xs);
     letter-spacing: var(--ls-wide);
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
     margin-top: var(--space-4);
     min-height: 1.4em;
   }
@@ -189,13 +188,25 @@ const { class: className = '' } = Astro.props;
 
     let index: SearchRecord[] = [];
     let loaded = false;
+    let loading: Promise<void> | null = null;
 
-    async function loadIndex(): Promise<void> {
-      if (loaded) return;
-      status.textContent = 'Loading…';
-      const res = await fetch('/search-index.json');
-      index = await res.json();
-      loaded = true;
+    function loadIndex(): Promise<void> {
+      if (loaded) return Promise.resolve();
+      if (loading) return loading;
+      status.textContent = 'Loading search…';
+      loading = (async () => {
+        try {
+          const res = await fetch('/search-index.json');
+          if (!res.ok) throw new Error('Search index unavailable');
+          const data: unknown = await res.json();
+          if (!Array.isArray(data)) throw new Error('Invalid search index');
+          index = data as SearchRecord[];
+          loaded = true;
+        } finally {
+          loading = null;
+        }
+      })();
+      return loading;
     }
 
     function escapeHtml(text: string): string {
@@ -263,7 +274,7 @@ const { class: className = '' } = Astro.props;
       results.innerHTML = matches
         .map(
           (m) => `
-        <a class="result" href="${m.href}">
+        <a class="result" href="${escapeHtml(m.href)}">
           <span class="result__type">${escapeHtml(m.type)}</span>
           <h3 class="result__title">${highlight(m.title, query)}</h3>
           <p class="result__desc">${highlight(m.description, query)}</p>
@@ -274,27 +285,41 @@ const { class: className = '' } = Astro.props;
     }
 
     let debounce: number | undefined;
-    input.addEventListener('input', async (e) => {
-      const q = (e.target as HTMLInputElement).value;
-      if (!loaded) await loadIndex();
+    let requestVersion = 0;
+    input.addEventListener('input', () => {
+      const version = ++requestVersion;
       if (debounce) window.clearTimeout(debounce);
-      debounce = window.setTimeout(() => render(q), 120);
+      if (!input.value.trim()) {
+        render('');
+        return;
+      }
+      debounce = window.setTimeout(async () => {
+        try {
+          await loadIndex();
+          if (version === requestVersion) render(input.value);
+        } catch {
+          if (version === requestVersion) {
+            status.textContent = 'Search is unavailable. Please try again.';
+            results.innerHTML = '';
+          }
+        }
+      }, 120);
     });
+
+    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    if (initialQuery) {
+      input.value = initialQuery;
+      input.dispatchEvent(new Event('input'));
+    }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && document.activeElement === input) {
         input.value = '';
+        requestVersion++;
+        if (debounce) window.clearTimeout(debounce);
         render('');
         input.blur();
       }
     });
-
-    input.addEventListener(
-      'focus',
-      () => {
-        void loadIndex();
-      },
-      { once: true },
-    );
   }
 </script>

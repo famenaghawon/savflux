@@ -13,7 +13,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview",
+    "preview": "npm run build && node scripts/prepare-preview.mjs && wrangler dev --config wrangler.preview.jsonc --local --ip 0.0.0.0 --port 39359 --show-interactive-dev-session=false",
     "astro": "astro",
     "check": "astro check",
     "lint": "eslint . --ext .js,.ts,.astro",
@@ -21,7 +21,9 @@
     "format:check": "prettier --check .",
     "deploy": "npm run build && wrangler deploy",
     "cf:dev": "wrangler dev",
-    "cf:tail": "wrangler tail"
+    "cf:tail": "wrangler tail",
+    "test:build": "node --test tests/build-smoke.test.mjs",
+    "test:preview": "node --test tests/preview-smoke.test.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.0",

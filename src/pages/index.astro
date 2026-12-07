@@ -3,21 +3,19 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/primitives/Container.astro';
 import Section from '@/components/primitives/Section.astro';
 import Grid from '@/components/primitives/Grid.astro';
-import Stack from '@/components/primitives/Stack.astro';
 import Button from '@/components/ui/Button.astro';
-import ProjectCard from '@/components/content/ProjectCard.astro';
+import Image from '@/components/media/Image.astro';
 import ArticleCard from '@/components/content/ArticleCard.astro';
 import ExperimentCard from '@/components/content/ExperimentCard.astro';
-import Icon from '@/components/icons/Icon.astro';
 import { getCollection } from 'astro:content';
 
 const projects = (await getCollection('projects'))
-  .filter((p) => p.data.featured)
+  .filter((project) => project.data.featured)
   .sort((a, b) => b.data.weight - a.data.weight)
-  .slice(0, 3);
+  .slice(0, 2);
 
 const articles = (await getCollection('articles'))
-  .filter((a) => !a.data.draft)
+  .filter((article) => !article.data.draft)
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
   .slice(0, 3);
 
@@ -25,144 +23,295 @@ const experiments = (await getCollection('experiments'))
   .sort((a, b) => b.data.updatedAt.valueOf() - a.data.updatedAt.valueOf())
   .slice(0, 3);
 
-const capabilities = [
+const principles = [
   {
-    icon: 'code',
-    title: 'Software',
-    description: 'Full-stack applications, APIs and digital platforms.',
+    number: '01',
+    label: 'Business first',
+    title: 'Begin with the operating reality.',
+    description:
+      'Understand the people, constraints and problem before choosing a technology or designing a solution.',
   },
   {
-    icon: 'sparkles',
-    title: 'AI',
-    description: 'AI-powered systems, automation and intelligent tools.',
+    number: '02',
+    label: 'Systems thinking',
+    title: 'Build the whole experience.',
+    description:
+      'Product, software, data and infrastructure are connected parts of one system—not separate checkboxes.',
   },
   {
-    icon: 'database',
-    title: 'Data',
-    description: 'Analytics, dashboards, business intelligence and visualization.',
+    number: '03',
+    label: 'Clear evidence',
+    title: 'Be precise about what is proven.',
+    description:
+      'Operating projects, experiments and future ideas should be clearly distinguished. Credibility depends on it.',
   },
-  {
-    icon: 'cloud',
-    title: 'Cloud',
-    description: 'Cloud infrastructure, distributed systems and serverless architecture.',
-  },
-] as const;
+];
 ---
 
-<BaseLayout>
-  <!-- HERO -->
-  <Section spacing="lg" background="gradient">
+<BaseLayout
+  title="Freedom Evbakoe Amenaghawon — Founder & Systems Builder"
+  description="Freedom Evbakoe Amenaghawon is a technology entrepreneur and systems builder. Founder of Savflux and PrimeShieldHub, he builds digital products and systems for real-world use."
+  type="profile"
+>
+  <section class="home-hero">
     <Container>
-      <p class="eyebrow">Technology Lab · Est. 2026</p>
-      <h1 class="hero-title">I build technology that turns ideas into working systems.</h1>
-      <p class="lead hero-lead">
-        Technology entrepreneur, full-stack developer and builder exploring software, AI, data,
-        cloud infrastructure and digital systems.
-      </p>
-      <Stack direction="horizontal" gap="md" wrap class="hero-cta">
-        <Button href="/work" variant="primary" icon="arrow-right">
-          Explore My Work
-        </Button>
-        <Button href="/lab" variant="ghost">
-          Enter the Lab
-        </Button>
-      </Stack>
-      <p class="hero-founder">
-        Founder of{' '}
-        <a href="https://primeshieldhub.com" rel="noopener">
-          PrimeShieldHub →
-        </a>
-      </p>
-    </Container>
-  </Section>
+      <div class="hero-topline">
+        <p class="hero-kicker">
+          <span class="signal-dot" aria-hidden="true"></span> FREEDOM EVBAKOE AMENAGHAWON{' '}
+          <span class="hero-kicker__slash">/</span> FOUNDER & SYSTEMS BUILDER
+        </p>
+        <span class="hero-index">SAVFLUX&nbsp; / &nbsp;001</span>
+      </div>
 
-  <!-- CAPABILITIES -->
-  <Section spacing="md" background="surface">
-    <Container>
-      <Stack gap="md" class="section-intro">
-        <span class="eyebrow">What I Build</span>
-        <h2>Four disciplines, one practice.</h2>
-      </Stack>
-      <Grid cols={4} gap="md">
-        {capabilities.map((cap) => (
-          <div class="capability" data-reveal>
-            <div class="capability__icon">
-              <Icon name={cap.icon} size={22} />
-            </div>
-            <h3 class="capability__title">{cap.title}</h3>
-            <p class="capability__desc">{cap.description}</p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-overline">Technology entrepreneur · Full-stack developer</p>
+          <h1 class="hero-title">
+            I build systems that make <em>business work better.</em>
+          </h1>
+          <p class="hero-description">
+            I’m Freedom Evbakoe Amenaghawon. I build digital products and infrastructure around real
+            operating needs—then document the work, the thinking and the lessons through Savflux.
+          </p>
+          <div class="hero-actions">
+            <Button href="/work" variant="primary" size="lg" icon="arrow-right">
+              Explore selected work
+            </Button>
+            <Button href="/about" variant="ghost" size="lg">
+              About Freedom
+            </Button>
           </div>
+          <div class="hero-founder">
+            <span class="hero-founder__label">FOUNDER</span>
+            <span class="hero-founder__rule" aria-hidden="true"></span>
+            <a href="https://primeshieldhub.com" target="_blank" rel="noopener noreferrer">
+              PrimeShieldHub <span aria-hidden="true">↗</span>
+            </a>
+            <span class="hero-founder__separator" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="https://primeshieldhub.com/buildmart"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              BuildMart <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-portrait">
+          <div class="hero-portrait__frame">
+            <Image
+              src="/images/about/freedom-portrait.webp"
+              alt="Freedom Evbakoe Amenaghawon, founder of Savflux and PrimeShieldHub"
+              width={960}
+              height={1296}
+              aspectRatio="20/27"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <span class="hero-portrait__stamp">PROFILE&nbsp; / &nbsp;01</span>
+            <span class="hero-portrait__cross" aria-hidden="true">
+              +
+            </span>
+          </div>
+          <figcaption class="hero-portrait__caption">
+            <span class="hero-portrait__name">FREEDOM EVBAKOE AMENAGHAWON</span>
+            <span class="hero-portrait__role">FOUNDER · TECHNOLOGY · SYSTEMS</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-baseline">
+        <span>THE PERSONAL TECHNOLOGY LAB</span>
+        <a href="/about">
+          The story behind the work <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </Container>
+  </section>
+
+  <section class="practice-rail" aria-label="Practice areas" data-practice-rail>
+    <Container>
+      <div class="practice-rail__inner">
+        <span class="practice-rail__label">WORKING ACROSS</span>
+        <div class="practice-rail__viewport" role="group" aria-label="Areas of work" tabindex="0">
+          <div class="practice-rail__track">
+            <ul class="practice-rail__group">
+              <li>Digital commerce</li>
+              <li>Enterprise systems</li>
+              <li>Software & cloud</li>
+              <li>Research & data</li>
+            </ul>
+            <ul class="practice-rail__group" aria-hidden="true">
+              <li>Digital commerce</li>
+              <li>Enterprise systems</li>
+              <li>Software & cloud</li>
+              <li>Research & data</li>
+            </ul>
+          </div>
+        </div>
+        <button
+          class="practice-rail__toggle"
+          type="button"
+          data-practice-rail-toggle
+          aria-label="Pause moving practice areas"
+        >
+          <span class="practice-rail__toggle-icon" aria-hidden="true">
+            Ⅱ
+          </span>
+          <span data-practice-rail-label>Pause</span>
+        </button>
+      </div>
+    </Container>
+  </section>
+
+  <Section spacing="lg" class="principles-section">
+    <Container>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE PRACTICE / 01</p>
+          <h2>Technology should earn its place.</h2>
+        </div>
+        <p>
+          The work starts with a real need—not a framework, a trend or a technology looking for a
+          problem.
+        </p>
+      </div>
+
+      <div class="principle-list">
+        {principles.map((principle) => (
+          <article class="principle">
+            <span class="principle__number">{principle.number}</span>
+            <div class="principle__heading">
+              <span class="principle__label">{principle.label}</span>
+              <h3>{principle.title}</h3>
+            </div>
+            <p>{principle.description}</p>
+          </article>
         ))}
-      </Grid>
+      </div>
     </Container>
   </Section>
 
-  <!-- SELECTED WORK -->
-  <Section spacing="md">
+  <Section spacing="lg" background="surface" class="work-section" id="work">
     <Container>
-      <Stack gap="md" class="section-intro">
-        <span class="eyebrow">Selected Work</span>
-        <h2>Systems I've built.</h2>
-        <p class="lead">Real projects, in production, serving real users.</p>
-      </Stack>
-      <Grid cols={2} gap="lg">
-        {projects.map((project) => (
-          <ProjectCard
-            title={project.data.title}
-            summary={project.data.summary}
-            href={`/work/${project.id}`}
-            year={project.data.year}
-            status={project.data.status}
-            category={project.data.category}
-            stack={project.data.stack}
-          />
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SELECTED WORK / 02</p>
+          <h2>Built in the real world.</h2>
+        </div>
+        <p>
+          Founder-led ventures and digital systems, shaped around the practical demands of commerce
+          and procurement.
+        </p>
+      </div>
+
+      <div class="work-grid">
+        {projects.map((project, index) => (
+          <article class="work-card">
+            <a
+              class="work-card__visual"
+              href={`/work/${project.id}`}
+              aria-label={`View the ${project.data.title} case study`}
+            >
+              {project.data.heroImage && (
+                <Image
+                  src={project.data.heroImage}
+                  alt={project.data.heroImageAlt ?? `${project.data.title} project preview`}
+                  width={1280}
+                  height={720}
+                  aspectRatio="16/9"
+                  loading="lazy"
+                />
+              )}
+              <span class="work-card__index">0{index + 1}</span>
+              <span class="work-card__status">{project.data.status}</span>
+              <span class="work-card__visual-title">{project.data.title}</span>
+            </a>
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span>{project.data.category}</span>
+                <span>{project.data.year}</span>
+              </div>
+              <h3>
+                <a href={`/work/${project.id}`}>{project.data.title}</a>
+              </h3>
+              <p class="work-card__summary">{project.data.summary}</p>
+              {project.data.stack.length > 0 && (
+                <ul class="work-card__stack" role="list" aria-label="Technology used">
+                  {project.data.stack.slice(0, 4).map((technology) => (
+                    <li>{technology}</li>
+                  ))}
+                </ul>
+              )}
+              <div class="work-card__links">
+                <a href={`/work/${project.id}`}>
+                  Case study <span aria-hidden="true">→</span>
+                </a>
+                {project.data.liveUrl && (
+                  <a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">
+                    Live site <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
         ))}
-      </Grid>
-      <Stack align="center" class="section-cta">
+      </div>
+
+      <div class="section-action">
         <Button href="/work" variant="ghost" icon="arrow-right">
-          All work
+          View all work
         </Button>
-      </Stack>
+      </div>
     </Container>
   </Section>
 
-  <!-- FROM THE LAB -->
-  <Section spacing="md" background="surface">
+  <Section spacing="lg" class="lab-section">
     <Container>
-      <Stack gap="md" class="section-intro">
-        <span class="eyebrow">From the Lab</span>
-        <h2>Experiments in progress.</h2>
-        <p class="lead">Ideas, prototypes, and research — documented honestly.</p>
-      </Stack>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE LAB / 03</p>
+          <h2>Questions worth exploring.</h2>
+        </div>
+        <p>
+          Early-stage ideas belong here—with their questions, current status and next steps made
+          visible.
+        </p>
+      </div>
       <Grid cols={3} gap="md">
-        {experiments.map((exp) => (
+        {experiments.map((experiment) => (
           <ExperimentCard
-            title={exp.data.title}
-            summary={exp.data.summary}
-            href={`/lab/${exp.id}`}
-            status={exp.data.status}
-            updatedAt={exp.data.updatedAt.toLocaleDateString('en-US', {
+            title={experiment.data.title}
+            summary={experiment.data.summary}
+            href={`/lab/${experiment.id}`}
+            status={experiment.data.status}
+            updatedAt={experiment.data.updatedAt.toLocaleDateString('en-US', {
               month: 'short',
               year: 'numeric',
             })}
           />
         ))}
       </Grid>
-      <Stack align="center" class="section-cta">
+      <div class="section-action">
         <Button href="/lab" variant="ghost" icon="arrow-right">
-          Enter the Lab
+          Explore the lab
         </Button>
-      </Stack>
+      </div>
     </Container>
   </Section>
 
-  <!-- LATEST WRITING -->
-  <Section spacing="md">
+  <Section spacing="lg" background="surface" class="writing-section">
     <Container>
-      <Stack gap="md" class="section-intro">
-        <span class="eyebrow">Latest Writing</span>
-        <h2>Essays and technical notes.</h2>
-      </Stack>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FIELD NOTES / 04</p>
+          <h2>Thinking, made public.</h2>
+        </div>
+        <p>Essays and technical notes on the systems, decisions and lessons behind the work.</p>
+      </div>
       <Grid cols={3} gap="md">
         {articles.map((article) => (
           <ArticleCard
@@ -174,107 +323,857 @@ const capabilities = [
               month: 'short',
               year: 'numeric',
             })}
-            readingTime={5}
           />
         ))}
       </Grid>
-      <Stack align="center" class="section-cta">
+      <div class="section-action">
         <Button href="/writing" variant="ghost" icon="arrow-right">
           All writing
         </Button>
-      </Stack>
+      </div>
+    </Container>
+  </Section>
+
+  <Section spacing="lg" class="contact-section">
+    <Container>
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow">OPEN TO THE RIGHT CONVERSATION</p>
+          <h2>Have a consequential problem to solve?</h2>
+          <p>
+            Let’s talk about the opportunity, the constraints and what it would take to build well.
+          </p>
+        </div>
+        <Button href="/contact" variant="primary" size="lg" icon="arrow-right">
+          Start a conversation
+        </Button>
+      </div>
     </Container>
   </Section>
 </BaseLayout>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-practice-rail]').forEach((rail) => {
+    const toggle = rail.querySelector<HTMLButtonElement>('[data-practice-rail-toggle]');
+    const label = toggle?.querySelector<HTMLElement>('[data-practice-rail-label]');
+    const icon = toggle?.querySelector<HTMLElement>('.practice-rail__toggle-icon');
+
+    if (!toggle) return;
+
+    toggle.addEventListener('click', () => {
+      const paused = rail.dataset.paused !== 'true';
+      rail.dataset.paused = String(paused);
+      toggle.setAttribute(
+        'aria-label',
+        paused ? 'Resume moving practice areas' : 'Pause moving practice areas',
+      );
+      if (label) label.textContent = paused ? 'Resume' : 'Pause';
+      if (icon) icon.textContent = paused ? '▶' : 'Ⅱ';
+    });
+  });
+</script>
+
 <style>
-  .hero-title {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    font-weight: var(--fw-bold);
-    letter-spacing: var(--ls-tighter);
-    line-height: 1.05;
-    color: var(--color-text-primary);
-    margin-block: var(--space-6) var(--space-6);
-    max-width: 22ch;
-    text-wrap: balance;
+  .home-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 78% 18%, rgba(21, 28, 79, 0.78), transparent 42%),
+      linear-gradient(180deg, #07090f 0%, #090d17 100%);
   }
 
-  .hero-lead {
-    font-size: var(--fs-md);
-    max-width: 60ch;
-    margin-bottom: var(--space-10);
+  .home-hero::before {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 72px 72px;
+    content: '';
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 76%, transparent);
+    pointer-events: none;
   }
 
-  .hero-cta {
-    margin-bottom: var(--space-10);
+  .hero-topline,
+  .hero-grid,
+  .hero-baseline {
+    position: relative;
+    z-index: 1;
   }
 
-  .hero-founder {
+  .hero-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    border-bottom: 1px solid var(--color-border-strong);
+    gap: 1rem;
+  }
+
+  .hero-kicker,
+  .hero-index,
+  .hero-overline,
+  .hero-founder__label,
+  .hero-portrait__stamp,
+  .hero-portrait__name,
+  .hero-portrait__role,
+  .hero-baseline,
+  .practice-rail__label,
+  .practice-rail__group,
+  .principle__number,
+  .principle__label,
+  .work-card__meta,
+  .work-card__index,
+  .work-card__status,
+  .work-card__stack,
+  .work-card__links {
     font-family: var(--font-mono);
-    font-size: var(--fs-sm);
-    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+  }
+
+  .hero-kicker,
+  .hero-index,
+  .hero-portrait__stamp,
+  .hero-baseline,
+  .practice-rail__label,
+  .practice-rail__group,
+  .principle__number,
+  .principle__label,
+  .work-card__meta,
+  .work-card__index,
+  .work-card__status,
+  .work-card__stack,
+  .work-card__links {
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+  }
+
+  .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .signal-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    background: var(--color-accent);
+    border-radius: 50%;
+    box-shadow: 0 0 14px var(--color-accent-glow);
+  }
+
+  .hero-kicker__slash,
+  .hero-index {
     color: var(--color-text-muted);
   }
 
-  .hero-founder a {
-    color: var(--color-accent-soft);
-    text-decoration: none;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.72fr);
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+    padding-block: clamp(4rem, 8vw, 7rem);
   }
+
+  .hero-copy {
+    max-width: 740px;
+  }
+
+  .hero-overline {
+    margin-bottom: 1.25rem;
+    color: var(--color-accent);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    max-width: 13ch;
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: clamp(3.45rem, 6.2vw, 6.2rem);
+    font-weight: 600;
+    letter-spacing: -0.066em;
+    line-height: 0.99;
+    text-wrap: balance;
+  }
+
+  .hero-title em {
+    color: var(--color-accent);
+    font-style: normal;
+  }
+
+  .hero-description {
+    max-width: 54ch;
+    margin-top: 1.7rem;
+    color: var(--color-text-secondary);
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.78;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .hero-founder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 2.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+  }
+
+  .hero-founder__label {
+    color: var(--color-text-muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-founder__rule {
+    width: 32px;
+    height: 1px;
+    background: var(--color-border-strong);
+  }
+
+  .hero-founder a {
+    color: var(--color-text-primary);
+    font-weight: var(--fw-medium);
+    transition: color var(--duration-micro) var(--ease-standard);
+  }
+
   .hero-founder a:hover {
     color: var(--color-accent);
   }
 
-  .section-intro {
-    margin-bottom: var(--space-12);
-    max-width: 60ch;
+  .hero-founder__separator {
+    color: var(--color-border-strong);
   }
 
-  .section-intro h2 {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: var(--fw-semibold);
-    letter-spacing: var(--ls-tight);
+  .hero-portrait {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    justify-self: end;
+    margin: 0;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    box-shadow:
+      14px 14px 0 -1px #090d17,
+      14px 14px 0 0 var(--color-border-strong);
+  }
+
+  .hero-portrait__frame {
+    position: relative;
+    overflow: hidden;
+    background: #e9ebef;
+    aspect-ratio: 20 / 27;
+  }
+
+  .hero-portrait__frame :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+
+  .hero-portrait__stamp {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(7, 9, 15, 0.78);
     color: var(--color-text-primary);
+    backdrop-filter: blur(10px);
   }
 
-  .section-cta {
-    margin-top: var(--space-12);
+  .hero-portrait__cross {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid rgba(7, 9, 15, 0.25);
+    color: #07090f;
+    font: 1.2rem var(--font-mono);
   }
 
-  .capability {
-    padding: var(--space-6);
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    transition: border-color var(--duration-micro) var(--ease-standard);
+  .hero-portrait__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem 1.15rem 1.1rem;
   }
 
-  .capability:hover {
-    border-color: var(--color-border-strong);
+  .hero-portrait__name {
+    color: var(--color-text-primary);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
   }
 
-  .capability__icon {
+  .hero-portrait__role {
+    color: var(--color-text-muted);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-baseline {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--color-border-strong);
+    color: var(--color-text-muted);
+  }
+
+  .hero-baseline a {
+    color: var(--color-text-secondary);
+    transition: color var(--duration-micro) var(--ease-standard);
+  }
+
+  .hero-baseline a:hover {
+    color: var(--color-accent);
+  }
+
+  .practice-rail {
+    border-block: 1px solid var(--color-border-strong);
+    background: #0c111d;
+  }
+
+  .practice-rail__inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 72px;
+  }
+
+  .practice-rail__label {
+    flex: 0 0 auto;
+    color: var(--color-accent);
+    white-space: nowrap;
+  }
+
+  .practice-rail__viewport {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    outline: none;
+  }
+
+  .practice-rail__viewport:focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 5px;
+  }
+
+  .practice-rail__track {
+    display: flex;
+    width: max-content;
+    animation: practice-marquee 42s linear infinite;
+    will-change: transform;
+  }
+
+  .practice-rail[data-paused='true'] .practice-rail__track,
+  .practice-rail__viewport:hover .practice-rail__track,
+  .practice-rail__viewport:focus-visible .practice-rail__track {
+    animation-play-state: paused;
+  }
+
+  .practice-rail__group {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: clamp(1.5rem, 3vw, 2.6rem);
+    padding: 0 clamp(1.5rem, 3vw, 2.6rem) 0 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .practice-rail__group li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  .practice-rail__group li::before {
+    width: 5px;
+    height: 5px;
+    flex: 0 0 auto;
+    background: var(--color-border-strong);
+    border-radius: 50%;
+    content: '';
+  }
+
+  .practice-rail__toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-md);
-    background: var(--color-accent-tint);
+    flex: 0 0 auto;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font: 0.58rem var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition:
+      color var(--duration-micro) var(--ease-standard),
+      border-color var(--duration-micro) var(--ease-standard);
+    white-space: nowrap;
+  }
+
+  .practice-rail__toggle:hover {
+    border-color: var(--color-accent);
     color: var(--color-accent);
-    margin-bottom: var(--space-5);
   }
 
-  .capability__title {
-    font-size: var(--fs-md);
-    font-weight: var(--fw-semibold);
+  .practice-rail__toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .practice-rail__toggle-icon {
+    font-size: 0.72rem;
+  }
+
+  @keyframes practice-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .section-heading h2,
+  .contact-panel h2 {
+    max-width: 17ch;
+    margin-top: 0.9rem;
     color: var(--color-text-primary);
-    margin-bottom: var(--space-3);
-    letter-spacing: var(--ls-tight);
+    font-size: clamp(2.1rem, 4vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1.07;
+    text-wrap: balance;
   }
 
-  .capability__desc {
-    font-size: var(--fs-sm);
-    line-height: var(--lh-relaxed);
+  .section-heading > p {
+    max-width: 38ch;
     color: var(--color-text-secondary);
+    line-height: 1.75;
+  }
+
+  .principle-list {
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 64px minmax(220px, 0.9fr) minmax(250px, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 3rem);
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--color-border-strong);
+  }
+
+  .principle__number {
+    padding-top: 0.2rem;
+    color: var(--color-accent);
+  }
+
+  .principle__label {
+    color: var(--color-text-muted);
+    font-size: 0.63rem;
+    letter-spacing: 0.1em;
+  }
+
+  .principle h3 {
+    margin-top: 0.55rem;
+    color: var(--color-text-primary);
+    font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+
+  .principle > p {
+    max-width: 55ch;
+    color: var(--color-text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .work-section {
+    border-block: 1px solid var(--color-border);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .work-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    transition:
+      border-color var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+
+  .work-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 217, 255, 0.45);
+  }
+
+  .work-card__visual {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 75% 20%, rgba(21, 28, 79, 0.75), transparent 52%),
+      var(--color-surface);
+    aspect-ratio: 16 / 9;
+  }
+
+  .work-card__visual::after {
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(180deg, transparent, rgba(7, 9, 15, 0.88));
+    content: '';
+    pointer-events: none;
+  }
+
+  .work-card__visual :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 650ms var(--ease-out);
+  }
+
+  .work-card:hover .work-card__visual :global(img) {
+    transform: scale(1.025);
+  }
+
+  .work-card__index,
+  .work-card__status,
+  .work-card__visual-title {
+    position: absolute;
+    z-index: 1;
+  }
+
+  .work-card__index {
+    top: 1rem;
+    left: 1rem;
+    color: var(--color-text-primary);
+  }
+
+  .work-card__status {
+    top: 0.8rem;
+    right: 0.8rem;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(7, 9, 15, 0.75);
+    color: var(--color-text-primary);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    backdrop-filter: blur(8px);
+  }
+
+  .work-card__visual-title {
+    right: 1.25rem;
+    bottom: 1.05rem;
+    left: 1.25rem;
+    color: #fff;
+    font-size: clamp(1.05rem, 2vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .work-card__body {
+    padding: 1.4rem clamp(1.1rem, 2vw, 1.65rem) 1.35rem;
+  }
+
+  .work-card__meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-text-muted);
+    font-size: 0.62rem;
+    letter-spacing: 0.11em;
+  }
+
+  .work-card__body h3 {
+    margin-top: 0.75rem;
+    color: var(--color-text-primary);
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    letter-spacing: -0.045em;
+  }
+
+  .work-card__body h3 a {
+    color: inherit;
+    transition: color var(--duration-micro) var(--ease-standard);
+  }
+
+  .work-card__body h3 a:hover {
+    color: var(--color-accent);
+  }
+
+  .work-card__summary {
+    min-height: 3.4em;
+    margin-top: 0.65rem;
+    color: var(--color-text-secondary);
+    font-size: 0.91rem;
+    line-height: 1.7;
+  }
+
+  .work-card__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 1.15rem 0 1.25rem;
+    list-style: none;
+  }
+
+  .work-card__stack li {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.57rem;
+    letter-spacing: 0.04em;
+  }
+
+  .work-card__links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .work-card__links a {
+    color: var(--color-text-secondary);
+    transition: color var(--duration-micro) var(--ease-standard);
+  }
+
+  .work-card__links a:hover {
+    color: var(--color-accent);
+  }
+
+  .section-action {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 2rem;
+  }
+
+  .contact-panel {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(2rem, 5vw, 4rem);
+    border: 1px solid var(--color-border-strong);
+    background:
+      radial-gradient(ellipse at 95% 0%, rgba(21, 28, 79, 0.9), transparent 58%),
+      var(--color-surface);
+  }
+
+  .contact-panel h2 {
+    margin-bottom: 1rem;
+  }
+
+  .contact-panel > div > p:last-child {
+    max-width: 52ch;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1000px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(270px, 0.72fr);
+      gap: 2.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(3.1rem, 6.1vw, 5rem);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .hero-topline {
+      min-height: 64px;
+    }
+
+    .hero-kicker {
+      max-width: 75%;
+      font-size: 0.58rem;
+      line-height: 1.5;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-index {
+      font-size: 0.58rem;
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding-block: 3.5rem 3rem;
+    }
+
+    .hero-title {
+      max-width: 12ch;
+      font-size: clamp(3rem, 10vw, 4.8rem);
+    }
+
+    .hero-portrait {
+      max-width: 420px;
+      justify-self: center;
+      margin-right: 0.5rem;
+    }
+
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .principle {
+      grid-template-columns: 42px 1fr;
+      gap: 0.75rem 1.1rem;
+    }
+
+    .principle > p {
+      grid-column: 2;
+    }
+
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .work-card__summary {
+      min-height: 0;
+    }
+
+    .contact-panel {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-kicker__slash,
+    .hero-index {
+      display: none;
+    }
+
+    .hero-title {
+      font-size: clamp(2.85rem, 13vw, 3.75rem);
+    }
+
+    .hero-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .hero-actions :global(.btn) {
+      width: 100%;
+    }
+
+    .hero-baseline {
+      font-size: 0.57rem;
+    }
+
+    .hero-baseline a {
+      text-align: right;
+    }
+
+    .practice-rail__inner {
+      gap: 0.7rem;
+      min-height: 64px;
+    }
+
+    .practice-rail__label,
+    .practice-rail__group {
+      font-size: 0.59rem;
+    }
+
+    .practice-rail__group {
+      gap: 1.2rem;
+      padding-right: 1.2rem;
+    }
+
+    .practice-rail__toggle {
+      gap: 0.3rem;
+      min-height: 2rem;
+      padding: 0.4rem 0.5rem;
+      font-size: 0.52rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .practice-rail__track {
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+
+    .practice-rail__group[aria-hidden='true'] {
+      display: none;
+    }
+
+    .practice-rail__viewport {
+      overflow-x: auto;
+      mask-image: none;
+      scrollbar-width: none;
+    }
+
+    .practice-rail__toggle {
+      display: none;
+    }
+
+    .work-card,
+    .work-card__visual :global(img) {
+      transition: none;
+    }
+
+    .work-card:hover {
+      transform: none;
+    }
   }
 </style>

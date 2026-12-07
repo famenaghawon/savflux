@@ -1,6 +1,16 @@
 ---
 import { SITE } from '@/lib/site';
 const year = new Date().getFullYear();
+
+const socialLinks = [
+  { label: 'GitHub', href: SITE.author.github },
+  { label: 'LinkedIn', href: SITE.author.linkedin },
+  { label: 'X', href: SITE.author.x },
+  { label: 'YouTube', href: SITE.author.youtube },
+  { label: 'Instagram', href: SITE.author.instagram },
+  { label: 'TikTok', href: SITE.author.tiktok },
+  { label: 'ORCID', href: `https://orcid.org/${SITE.author.orcid}` },
+];
 ---
 
 <footer class="footer" id="footer" role="contentinfo">
@@ -8,24 +18,38 @@ const year = new Date().getFullYear();
     <div class="footer__grid">
       <div class="footer__brand-col">
         <a href="/" class="footer__brand" aria-label="Savflux — home">
-          <span class="footer__mark">SF</span>
+          <span class="footer__mark" aria-hidden="true">
+            SF
+          </span>
           <span class="footer__wordmark">SAVFLUX</span>
         </a>
         <p class="footer__tagline">{SITE.tagline}</p>
         <p class="footer__descriptor">{SITE.descriptor}</p>
       </div>
 
-      <nav class="footer__group" aria-label="Savflux">
-        <h3 class="footer__heading">Savflux</h3>
+      <nav class="footer__group" aria-label="Explore Savflux">
+        <h2 class="footer__heading">Explore</h2>
         <ul>
           <li>
-            <a href="/about">About</a>
+            <a href="/work">Selected work</a>
+          </li>
+          <li>
+            <a href="/lab">The lab</a>
+          </li>
+          <li>
+            <a href="/writing">Writing</a>
+          </li>
+          <li>
+            <a href="/technology">Technology</a>
           </li>
           <li>
             <a href="/now">Now</a>
           </li>
           <li>
-            <a href="/open-source">Open Source</a>
+            <a href="/search">Search</a>
+          </li>
+          <li>
+            <a href="/open-source">Open source</a>
           </li>
           <li>
             <a href="/media">Media</a>
@@ -36,129 +60,136 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
 
-      <nav class="footer__group" aria-label="Work">
-        <h3 class="footer__heading">Work</h3>
+      <nav class="footer__group" aria-label="Ventures">
+        <h2 class="footer__heading">Ventures</h2>
         <ul>
           <li>
-            <a href="/work">Projects</a>
+            <a href={SITE.organization.url} target="_blank" rel="noopener noreferrer">
+              PrimeShieldHub <span aria-hidden="true">↗</span>
+            </a>
           </li>
           <li>
-            <a href="/lab">Lab</a>
+            <a href={SITE.organization.buildmartUrl} target="_blank" rel="noopener noreferrer">
+              BuildMart <span aria-hidden="true">↗</span>
+            </a>
           </li>
           <li>
-            <a href="/technology">Technology</a>
+            <a href="/about">About Freedom</a>
           </li>
           <li>
-            <a href="/writing">Writing</a>
+            <a href="/contact">Contact</a>
           </li>
         </ul>
       </nav>
 
-      <nav class="footer__group" aria-label="Connect">
-        <h3 class="footer__heading">Connect</h3>
+      <nav class="footer__group footer__social" aria-label="Social profiles">
+        <h2 class="footer__heading">Elsewhere</h2>
         <ul>
-          <li>
-            <a href="/contact">Contact</a>
-          </li>
-          <li>
-            <a href={SITE.author.github} rel="me noopener" target="_blank">
-              GitHub
-            </a>
-          </li>
+          {socialLinks.map((link) => (
+            <li>
+              <a href={link.href} target="_blank" rel="me noopener noreferrer">
+                {link.label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     </div>
 
     <div class="footer__bottom">
       <p class="footer__copyright">© {year} Freedom Evbakoe Amenaghawon. All rights reserved.</p>
-      <p class="footer__built">Built with Astro · Deployed on Cloudflare</p>
+      <p class="footer__built">Independent work · Built with care</p>
     </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    border-top: 1px solid var(--color-border);
-    background: var(--color-bg);
-    padding-block: var(--space-16) var(--space-8);
-    margin-top: var(--space-24);
+    border-top: 1px solid var(--color-border-strong);
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(21, 28, 79, 0.3), transparent 40%), var(--color-bg);
+    padding-block: clamp(3.5rem, 7vw, 6rem) 1.5rem;
+    margin-top: var(--space-16);
   }
 
   .footer__grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-10);
-  }
-
-  @media (min-width: 768px) {
-    .footer__grid {
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: var(--space-8);
-    }
+    grid-template-columns: minmax(220px, 1.65fr) repeat(3, minmax(130px, 1fr));
+    gap: clamp(1.5rem, 4vw, 4rem);
   }
 
   .footer__brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
     color: var(--color-text-primary);
     font-family: var(--font-display);
+    font-size: 1rem;
     font-weight: var(--fw-bold);
-    letter-spacing: var(--ls-tighter);
-    font-size: var(--fs-md);
-    margin-bottom: var(--space-4);
+    letter-spacing: 0.04em;
+  }
+
+  .footer__brand:hover {
+    color: var(--color-text-primary);
   }
 
   .footer__mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: var(--radius-md);
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid var(--color-border-strong);
     background: var(--color-surface-2);
     color: var(--color-accent);
-    font-size: var(--fs-xs);
-    border: 1px solid var(--color-border-strong);
+    font-size: 0.68rem;
+    letter-spacing: -0.04em;
   }
 
   .footer__tagline {
-    color: var(--color-text-secondary);
-    font-size: var(--fs-sm);
-    margin-bottom: var(--space-2);
-    max-width: 34ch;
+    max-width: 28ch;
+    color: var(--color-text-primary);
+    font-size: 1.05rem;
+    font-weight: var(--fw-medium);
+    line-height: 1.5;
   }
 
   .footer__descriptor {
+    max-width: 34ch;
+    margin-top: 0.8rem;
     color: var(--color-text-muted);
-    font-size: var(--fs-xs);
     font-family: var(--font-mono);
-    letter-spacing: var(--ls-wide);
+    font-size: 0.61rem;
+    letter-spacing: 0.08em;
+    line-height: 1.7;
     text-transform: uppercase;
   }
 
   .footer__heading {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-medium);
-    letter-spacing: var(--ls-wider);
-    text-transform: uppercase;
+    margin-bottom: 1rem;
     color: var(--color-text-muted);
-    margin-bottom: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: var(--fw-medium);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
   }
 
   .footer__group ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: 0.62rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .footer__group a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
     color: var(--color-text-secondary);
-    font-size: var(--fs-sm);
+    font-size: 0.81rem;
     transition: color var(--duration-micro) var(--ease-standard);
   }
 
@@ -166,29 +197,58 @@ const year = new Date().getFullYear();
     color: var(--color-accent);
   }
 
-  .footer__bottom {
-    margin-top: var(--space-16);
-    padding-top: var(--space-8);
-    border-top: 1px solid var(--color-border);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    align-items: flex-start;
-    justify-content: space-between;
+  .footer__group a span {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
   }
 
-  @media (min-width: 768px) {
-    .footer__bottom {
-      flex-direction: row;
-      align-items: center;
-    }
+  .footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--color-border);
   }
 
   .footer__copyright,
   .footer__built {
     color: var(--color-text-muted);
-    font-size: var(--fs-xs);
     font-family: var(--font-mono);
-    letter-spacing: var(--ls-wide);
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 920px) {
+    .footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer__brand-col {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 1rem;
+    }
+
+    .footer__social {
+      grid-column: 1 / -1;
+    }
+
+    .footer__social ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer__bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
   }
 </style>

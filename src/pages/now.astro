@@ -3,9 +3,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/primitives/Container.astro';
 import Section from '@/components/primitives/Section.astro';
 import Stack from '@/components/primitives/Stack.astro';
+import VentureIntro from '@/components/layout/VentureIntro.astro';
 
 const now = {
-  updated: 'October 2026',
   building: [
     'Savflux — the technology lab itself',
     'Phase 3 of Savflux: core pages and content engine',
@@ -31,28 +31,21 @@ const now = {
 
 <BaseLayout
   title="Now"
-  description="What Freedom Amenaghawon is currently building, learning, exploring, and reading."
+  description="A dated snapshot of Freedom Amenaghawon’s earlier areas of focus."
   canonical="/now/"
 >
-  <Section spacing="md">
-    <Container width="narrow">
-      <Stack gap="md">
-        <span class="eyebrow">Now</span>
-        <h1>What I'm working on.</h1>
-        <p class="lead">
-          A snapshot of the current focus. Updated periodically — not a blog, not a commitment, just
-          what's actually moving.
-        </p>
-        <p class="updated">Last updated: {now.updated}</p>
-      </Stack>
-    </Container>
-  </Section>
+  <VentureIntro
+    eyebrow="A DATED SNAPSHOT / 08"
+    title="Notes from the journey."
+    description="A record of interests and work noted in October 2026. This is a historical snapshot, not a claim about what is current today."
+    index="08"
+  />
 
   <Section spacing="md" background="surface">
     <Container width="narrow">
       <Stack gap="lg">
         <div class="now-group">
-          <h2>Currently building</h2>
+          <h2>Building at the time</h2>
           <ul>
             {now.building.map((item) => (
               <li>{item}</li>
@@ -61,7 +54,7 @@ const now = {
         </div>
 
         <div class="now-group">
-          <h2>Currently learning</h2>
+          <h2>Learning at the time</h2>
           <ul>
             {now.learning.map((item) => (
               <li>{item}</li>
@@ -70,7 +63,7 @@ const now = {
         </div>
 
         <div class="now-group">
-          <h2>Currently exploring</h2>
+          <h2>Exploring at the time</h2>
           <ul>
             {now.exploring.map((item) => (
               <li>{item}</li>
@@ -79,7 +72,7 @@ const now = {
         </div>
 
         <div class="now-group">
-          <h2>Currently reading</h2>
+          <h2>Reading at the time</h2>
           <ul>
             {now.reading.map((item) => (
               <li>{item}</li>

@@ -82,10 +82,7 @@ const canonicalURL = new URL(`/writing/${article.id}/`, Astro.site).toString();
           crumbs={[
             { label: 'Home', href: '/' },
             { label: 'Writing', href: '/writing' },
-            {
-              label: data.category,
-              href: `/writing/tag/${data.category.toLowerCase().replace(/\s+/g, '-')}`,
-            },
+            { label: data.category },
             { label: data.title },
           ]}
         />

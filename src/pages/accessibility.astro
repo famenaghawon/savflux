@@ -8,17 +8,17 @@ import Prose from '@/components/content/Prose.astro';
 
 <BaseLayout
   title="Accessibility"
-  description="Savflux's commitment to WCAG 2.2 AA accessibility — keyboard navigation, screen reader support, and assistive technology compatibility."
+  description="Savflux’s ongoing approach to accessible design and how to report a barrier."
   canonical="/accessibility/"
 >
   <Section spacing="md">
     <Container width="narrow">
       <Stack gap="md">
-        <span class="eyebrow">Accessibility</span>
-        <h1>Accessibility statement.</h1>
+        <span class="eyebrow">Accessibility / Ongoing</span>
+        <h1>Accessibility is part of the work.</h1>
         <p class="lead">
-          Savflux aims to be usable by everyone, regardless of ability or assistive technology. This
-          page documents what we've built and how to report barriers.
+          Savflux aims to make its work usable by as many people as possible. Accessibility is an
+          ongoing practice, and feedback helps us find what needs attention.
         </p>
       </Stack>
     </Container>
@@ -27,57 +27,29 @@ import Prose from '@/components/content/Prose.astro';
   <Section spacing="md" background="surface">
     <Container width="narrow">
       <Prose>
-        <h2>Standards</h2>
-        <p>
-          Savflux targets <strong>WCAG 2.2 Level AA</strong> compliance. Every page is tested with
-          automated tools (axe, Lighthouse, WAVE) and manually with keyboard-only navigation and
-          screen readers.
-        </p>
-
-        <h2>What we've implemented</h2>
+        <h2>What the site supports</h2>
         <ul>
-          <li>Semantic HTML with correct landmark structure</li>
+          <li>Skip links and semantic page landmarks to make navigation easier.</li>
+          <li>Keyboard-accessible navigation and controls with visible focus states.</li>
           <li>
-            One <code>&lt;h1&gt;</code> per page and logical heading hierarchy
+            Reduced-motion behavior, including a pause control for the moving practice-area ribbon.
           </li>
-          <li>Visible focus indicators on every interactive element</li>
-          <li>Full keyboard navigation — no mouse-only interactions</li>
-          <li>Skip links to jump past repetitive navigation</li>
-          <li>
-            Descriptive <code>alt</code> text on all meaningful images
-          </li>
-          <li>Sufficient color contrast (≥ 4.5:1 body, ≥ 3:1 large text)</li>
-          <li>
-            <code>prefers-reduced-motion</code> respected throughout
-          </li>
-          <li>Accessible forms with proper labels and error messaging</li>
-          <li>Screen reader announcements for dynamic content</li>
-          <li>Touch targets at least 44×44 CSS pixels</li>
+          <li>Form and search controls with labels or accessible names and status feedback.</li>
         </ul>
 
-        <h2>Testing</h2>
-        <p>Accessibility is verified at every release using:</p>
-        <ul>
-          <li>Automated: axe-core, Lighthouse, WAVE</li>
-          <li>Manual: keyboard-only navigation, NVDA, VoiceOver</li>
-          <li>Color: contrast checks against WCAG 2.2 AA thresholds</li>
-        </ul>
-
-        <h2>Known limitations</h2>
+        <h2>What this statement does not claim</h2>
         <p>
-          As of the current release, we are not aware of any unresolved accessibility barriers. If
-          you encounter one, please report it.
+          A comprehensive independent accessibility audit and full assistive-technology review have
+          not been completed. Savflux does not claim conformance with a specific WCAG level; we will
+          continue to improve the site and review reported barriers.
         </p>
 
-        <h2>Feedback</h2>
+        <h2>Report a barrier</h2>
         <p>
-          If you experience any accessibility barrier on Savflux, please{' '}
-          <a href="/contact">contact us</a>. We take all reports seriously and aim to respond within
-          5 business days.
-        </p>
-
-        <p>
-          <em>Last reviewed: October 2026</em>
+          If something makes a page difficult to use, please <a href="/contact">get in touch</a> and
+          tell us which page or feature was involved. If you are comfortable, include the device or
+          assistive technology you were using. Please do not send passwords or other sensitive
+          information.
         </p>
       </Prose>
     </Container>

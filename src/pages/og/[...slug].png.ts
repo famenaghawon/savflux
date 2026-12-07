@@ -2,6 +2,7 @@ export const prerender = true;
 
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
+import sharp from 'sharp';
 
 interface OgData {
   title: string;
@@ -24,8 +25,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
     params: { slug: 'index' },
     props: {
       og: {
-        eyebrow: 'Savflux',
-        title: 'I build technology that turns ideas into working systems.',
+        eyebrow: 'Freedom Amenaghawon',
+        title: 'I build systems that make business work better.',
+        subtitle: 'Founder · Systems builder · Technology entrepreneur',
       },
     },
   });
@@ -33,19 +35,19 @@ export const getStaticPaths: GetStaticPaths = async () => {
     params: { slug: 'about' },
     props: {
       og: {
-        eyebrow: 'About',
+        eyebrow: 'The founder',
         title: 'Freedom Evbakoe Amenaghawon',
-        subtitle: 'Technology entrepreneur, full-stack developer, systems builder.',
+        subtitle: 'A builder across business, software and science.',
       },
     },
   });
   paths.push({
     params: { slug: 'work' },
-    props: { og: { eyebrow: 'Work', title: 'Systems I\u2019ve built.' } },
+    props: { og: { eyebrow: 'Work', title: 'Ideas in practice.' } },
   });
   paths.push({
     params: { slug: 'lab' },
-    props: { og: { eyebrow: 'Savflux Lab', title: 'Experiments in progress.' } },
+    props: { og: { eyebrow: 'Savflux Lab', title: 'Questions worth exploring.' } },
   });
   paths.push({
     params: { slug: 'writing' },
@@ -121,7 +123,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   return paths;
 };
 
-export const GET: APIRoute = ({ props }) => {
+export const GET: APIRoute = async ({ props }) => {
   const { og } = props as { og: OgData };
 
   const titleFontSize = og.title.length > 60 ? 52 : og.title.length > 40 ? 60 : 68;
@@ -181,10 +183,11 @@ export const GET: APIRoute = ({ props }) => {
   <text x="1120" y="560" text-anchor="end" font-family="JetBrains Mono, monospace" font-weight="400" font-size="17" fill="#5C6577">savflux.com</text>
 </svg>`;
 
-  return new Response(svg, {
+  const png = await sharp(Buffer.from(svg)).png().toBuffer();
+  return new Response(new Uint8Array(png), {
     headers: {
-      'Content-Type': 'image/svg+xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=3600, must-revalidate',
     },
   });
 };

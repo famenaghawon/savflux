@@ -3,7 +3,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/primitives/Container.astro';
 import Section from '@/components/primitives/Section.astro';
 import Grid from '@/components/primitives/Grid.astro';
-import Stack from '@/components/primitives/Stack.astro';
+import VentureIntro from '@/components/layout/VentureIntro.astro';
+import Button from '@/components/ui/Button.astro';
 import ProjectCard from '@/components/content/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 
@@ -12,21 +13,15 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.weight 
 
 <BaseLayout
   title="Work"
-  description="Real projects, in production, serving real users. Software, AI, data, cloud, and research."
+  description="Explore Savflux projects across software, commerce, and research."
   canonical="/work/"
 >
-  <Section spacing="md">
-    <Container>
-      <Stack gap="md">
-        <span class="eyebrow">Work</span>
-        <h1>Systems I've built.</h1>
-        <p class="lead">
-          Real projects, in production, serving real users. Every project below has a case study
-          with architecture, decisions, and lessons learned.
-        </p>
-      </Stack>
-    </Container>
-  </Section>
+  <VentureIntro
+    eyebrow="SELECTED WORK / 02"
+    title="Ideas in practice."
+    description="A selection of projects across software, commerce and research. Explore the thinking, technology and context behind the work."
+    index="02"
+  />
 
   <Section spacing="md">
     <Container>
@@ -45,4 +40,36 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.weight 
       </Grid>
     </Container>
   </Section>
+  <Section spacing="md" background="surface">
+    <Container>
+      <div class="work-cta">
+        <div>
+          <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+          <h2>Let’s build something meaningful.</h2>
+        </div>
+        <Button href="/contact" variant="primary" icon="arrow-right">
+          Start a conversation
+        </Button>
+      </div>
+    </Container>
+  </Section>
 </BaseLayout>
+<style>
+  .work-cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+  }
+  .work-cta h2 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    letter-spacing: -0.05em;
+    margin-top: 1rem;
+  }
+  @media (max-width: 700px) {
+    .work-cta {
+      flex-direction: column;
+      align-items: start;
+    }
+  }
+</style>

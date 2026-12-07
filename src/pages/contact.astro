@@ -1,147 +1,188 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import VentureIntro from '@/components/layout/VentureIntro.astro';
 import Container from '@/components/primitives/Container.astro';
 import Section from '@/components/primitives/Section.astro';
-import Stack from '@/components/primitives/Stack.astro';
 import Button from '@/components/ui/Button.astro';
-import Field from '@/components/forms/Field.astro';
-import Input from '@/components/forms/Input.astro';
-import Textarea from '@/components/forms/Textarea.astro';
-import Select from '@/components/forms/Select.astro';
 import { SITE } from '@/lib/site';
+
+const paths = [
+  {
+    number: '01',
+    title: 'Build a project',
+    text: 'Have a software challenge or an idea for a digital product? Share what you are looking to create.',
+  },
+  {
+    number: '02',
+    title: 'Explore a partnership',
+    text: 'Interested in working together across technology, commerce, data or research? Start a conversation.',
+  },
+  {
+    number: '03',
+    title: 'Exchange ideas',
+    text: 'A question about the work, a research discussion or an invitation to connect is welcome too.',
+  },
+];
 ---
 
 <BaseLayout
   title="Contact"
-  description="Get in touch with Freedom Amenaghawon — project enquiries, collaboration, speaking, press."
+  description="Connect with Savflux about software projects, partnerships, and research collaborations."
   canonical="/contact/"
 >
-  <Section spacing="md">
-    <Container width="narrow">
-      <Stack gap="md">
-        <span class="eyebrow">Contact</span>
-        <h1>Get in touch.</h1>
-        <p class="lead">
-          Project enquiries, collaborations, speaking invitations, or just a thoughtful question
-          about something on the site. I read everything.
-        </p>
-      </Stack>
-    </Container>
-  </Section>
-
-  <Section spacing="md" background="surface">
-    <Container width="narrow">
-      <form class="contact-form" action="#" method="post" novalidate>
-        <Stack gap="lg">
-          <Field label="Name" htmlFor="name" required>
-            <Input id="name" name="name" type="text" placeholder="Your name" required />
-          </Field>
-
-          <Field label="Email" htmlFor="email" required>
-            <Input id="email" name="email" type="email" placeholder="you@example.com" required />
-          </Field>
-
-          <Field label="Subject" htmlFor="subject" required>
-            <Select
-              id="subject"
-              name="subject"
-              options={[
-                { value: '', label: 'Choose a topic' },
-                { value: 'project', label: 'Project enquiry' },
-                { value: 'collab', label: 'Collaboration' },
-                { value: 'speaking', label: 'Speaking' },
-                { value: 'press', label: 'Press' },
-                { value: 'other', label: 'Other' },
-              ]}
-            />
-          </Field>
-
-          <Field label="Message" htmlFor="message" required hint="What would you like to discuss?">
-            <Textarea
-              id="message"
-              name="message"
-              placeholder="Tell me what you're working on…"
-              required
-            />
-          </Field>
-
-          <Stack direction="horizontal" gap="sm" wrap>
-            <Button type="submit" variant="primary" icon="send">
-              Send message
-            </Button>
-          </Stack>
-        </Stack>
-      </form>
-    </Container>
-  </Section>
-
-  <Section spacing="md">
-    <Container width="narrow">
-      <Stack gap="md">
-        <span class="eyebrow">Direct</span>
-        <Stack gap="sm">
-          <p class="contact-direct">
-            <span class="contact-direct__label">Email</span>
-            <a href={`mailto:${SITE.author.email}`} class="contact-direct__value">
+  <VentureIntro
+    eyebrow="LET’S CONNECT / 04"
+    title="A good idea starts a conversation."
+    description="From early questions to ambitious projects, we’re open to conversations about what we could build or explore together."
+    index="04"
+  />
+  <Section spacing="lg">
+    <Container>
+      <div class="contact-grid">
+        <div class="contact-main">
+          <p class="eyebrow">MAKE THE FIRST MOVE</p>
+          <h2>Tell us what’s on your mind.</h2>
+          <p class="intro-copy">
+            The best starting point is a little context. Share your idea, the challenge you’re
+            thinking about, or how you imagine working together.
+          </p>
+          <div class="email-card">
+            <span class="card-label">DIRECT EMAIL</span>
+            <a class="email-address" href={`mailto:${SITE.author.email}`}>
               {SITE.author.email}
             </a>
-          </p>
-          <p class="contact-direct">
-            <span class="contact-direct__label">GitHub</span>
-            <a
-              href={SITE.author.github}
-              class="contact-direct__value"
-              target="_blank"
-              rel="noopener"
+            <p>This opens your email app. No form, no account required.</p>
+            <Button
+              href={`mailto:${SITE.author.email}?subject=Savflux%20enquiry`}
+              variant="primary"
+              icon="arrow-right"
             >
-              github.com/famenaghawon
+              Write an email
+            </Button>
+          </div>
+          <p class="privacy-note">
+            Please avoid sending passwords, sensitive personal information or confidential documents
+            in your initial message.
+          </p>
+        </div>
+        <aside class="contact-side" aria-label="Ways to connect">
+          <p class="eyebrow">WHAT BRINGS YOU HERE?</p>
+          {paths.map((path) => (
+            <article class="path">
+              <span>{path.number} /</span>
+              <div>
+                <h3>{path.title}</h3>
+                <p>{path.text}</p>
+              </div>
+            </article>
+          ))}
+          <div class="elsewhere">
+            <p class="card-label">FIND THE WORK ELSEWHERE</p>
+            <a href={SITE.author.github} target="_blank" rel="noopener noreferrer">
+              GitHub ↗
             </a>
-          </p>
-          <p class="contact-direct">
-            <span class="contact-direct__label">ORCID</span>
-            <span class="contact-direct__value">{SITE.author.orcid}</span>
-          </p>
-        </Stack>
-      </Stack>
+            <a href={SITE.author.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+            <a
+              href={`https://orcid.org/${SITE.author.orcid}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ORCID ↗
+            </a>
+          </div>
+        </aside>
+      </div>
     </Container>
   </Section>
 </BaseLayout>
-
 <style>
-  .contact-form {
-    max-width: 100%;
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(3rem, 8vw, 8rem);
   }
-
-  .contact-direct {
+  h2 {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    max-width: 13ch;
+    margin: 1.3rem 0;
+  }
+  .intro-copy {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    max-width: 55ch;
+  }
+  .email-card {
+    margin-top: 2.5rem;
+    border: 1px solid var(--color-border-strong);
+    background: linear-gradient(135deg, #151c4f, var(--color-surface));
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .card-label,
+  .path > span {
+    font: 0.7rem var(--font-mono);
+    color: var(--color-accent);
+    letter-spacing: 0.1em;
+  }
+  .email-address {
+    display: block;
+    color: var(--color-text-primary);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    margin: 1rem 0;
+  }
+  .email-card p {
+    color: var(--color-text-secondary);
+    margin-bottom: 1.6rem;
+  }
+  .privacy-note {
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    margin-top: 1.5rem;
+  }
+  .contact-side > .eyebrow {
+    margin-bottom: 1rem;
+  }
+  .path {
+    border-top: 1px solid var(--color-border-strong);
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 1rem;
+    padding: 1.7rem 0;
+  }
+  .path h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .path p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+  .elsewhere {
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: 1.5rem;
     display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+    flex-wrap: wrap;
+    gap: 1.2rem;
   }
-
-  @media (min-width: 640px) {
-    .contact-direct {
-      flex-direction: row;
-      align-items: baseline;
-      gap: var(--space-6);
-    }
+  .elsewhere p {
+    flex-basis: 100%;
   }
-
-  .contact-direct__label {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    letter-spacing: var(--ls-wider);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-    min-width: 80px;
-  }
-
-  .contact-direct__value {
-    font-size: var(--fs-sm);
+  .elsewhere a {
     color: var(--color-text-primary);
     text-decoration: none;
   }
-
-  a.contact-direct__value:hover {
+  .elsewhere a:hover {
     color: var(--color-accent);
+  }
+  @media (max-width: 750px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

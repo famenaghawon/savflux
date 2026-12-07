@@ -39,7 +39,7 @@ export const ENTITY = {
      * (first GitHub commit, first LinkedIn post, first ORCID record).
      * If unknown, leave undefined and mark for later verification.
      */
-    beganPublishing: '2024-01-01', // TBD — verify from GitHub earliest repo
+    beganPublishing: undefined, // Omit until verified against a public source.
     // Social profiles — fill in only once verified
     social: {
       email: 'f.e.amenaghawon@gmail.com',
@@ -67,7 +67,7 @@ export const ENTITY = {
      * If primeshieldhub.com says "Founded 2024" and this file says "2025",
      * Google sees a contradiction — fix one or the other.
      */
-    founded: '2026-02-05', // ← VERIFY against primeshieldhub.com footer/About
+    founded: undefined, // Omit until verified against a public source.
     description:
       'Technology-driven commerce infrastructure for premium gadgets and enterprise procurement.',
   },
@@ -94,7 +94,7 @@ export const ENTITY = {
     primeshieldhub: {
       // When PrimeShieldHub became publicly available (not just founded).
       // This is the date you'd tell a journalist: "PrimeShieldHub launched on ..."
-      launched: '2026-02-05', // ← VERIFY against primeshieldhub.com
+      launched: undefined, // Omit until verified against a public source.
       lastUpdated: '2026-09-01',
     },
     buildmart: {
@@ -103,7 +103,7 @@ export const ENTITY = {
     },
     savflux: {
       launched: '2026-10-01',
-      lastUpdated: new Date().toISOString().split('T')[0]!,
+      lastUpdated: undefined, // Build time is not a verified content update date.
     },
     'cancer-biomarker-discovery': {
       launched: '2025-12-01',

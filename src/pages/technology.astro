@@ -3,6 +3,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/primitives/Container.astro';
 import Section from '@/components/primitives/Section.astro';
 import Stack from '@/components/primitives/Stack.astro';
+import VentureIntro from '@/components/layout/VentureIntro.astro';
+import Button from '@/components/ui/Button.astro';
 import { technologies } from '@/data/technologies';
 
 const groups = {
@@ -26,18 +28,12 @@ const grouped = Object.entries(groups).map(([key, label]) => ({
   description="The technology stack — languages, frameworks, infrastructure, AI, and research — with evidence of where each has been used."
   canonical="/technology/"
 >
-  <Section spacing="md">
-    <Container>
-      <Stack gap="md">
-        <span class="eyebrow">Technology</span>
-        <h1>What I work with.</h1>
-        <p class="lead">
-          Not a skill grid. Every entry links back to the projects where it's actually been used.
-          Evidence over claims.
-        </p>
-      </Stack>
-    </Container>
-  </Section>
+  <VentureIntro
+    eyebrow="TECHNOLOGY / 07"
+    title="Tools with intention."
+    description="A look at the languages, platforms and research tools connected to the work. Technology matters most when it serves a useful purpose."
+    index="07"
+  />
 
   {grouped.map((group) => (
     <Section spacing="md" background="surface">
@@ -68,9 +64,41 @@ const grouped = Object.entries(groups).map(([key, label]) => ({
       </Container>
     </Section>
   ))}
+  <Section spacing="md">
+    <Container>
+      <div class="tech-cta">
+        <div>
+          <p class="eyebrow">EXPLORE THE WORK</p>
+          <h2>See the ideas behind the tools.</h2>
+        </div>
+        <Button href="/work" variant="primary" icon="arrow-right">
+          Explore projects
+        </Button>
+      </div>
+    </Container>
+  </Section>
 </BaseLayout>
 
 <style>
+  .tech-cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+  }
+  .tech-cta h2 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    margin: 1rem 0 0;
+  }
+  @media (max-width: 700px) {
+    .tech-cta {
+      flex-direction: column;
+      align-items: start;
+    }
+  }
+
   h2 {
     font-size: var(--fs-2xl);
     font-weight: var(--fw-semibold);

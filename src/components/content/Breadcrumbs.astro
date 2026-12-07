@@ -24,10 +24,12 @@ const { crumbs, class: className = '' } = Astro.props;
             <a href={crumb.href} class="breadcrumbs__link">
               {crumb.label}
             </a>
-          ) : (
+          ) : isLast ? (
             <span class="breadcrumbs__current" aria-current="page">
               {crumb.label}
             </span>
+          ) : (
+            <span class="breadcrumbs__label">{crumb.label}</span>
           )}
           {!isLast && <Icon name="chevron-right" size={12} class="breadcrumbs__sep" />}
         </li>
@@ -74,6 +76,10 @@ const { crumbs, class: className = '' } = Astro.props;
     color: var(--color-text-secondary);
   }
 
+  .breadcrumbs__label {
+    color: var(--color-text-muted);
+  }
+
   .breadcrumbs__sep {
     color: var(--color-text-muted);
     opacity: 0.5;
@@ -91,5 +97,5 @@ const { crumbs, class: className = '' } = Astro.props;
       name: c.label,
       ...(c.href ? { item: new URL(c.href, Astro.site).toString() } : {}),
     })),
-  })}
+  }).replace(/</g, '\\u003c')}
 />

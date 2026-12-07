@@ -3,6 +3,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/primitives/Container.astro';
 import Section from '@/components/primitives/Section.astro';
 import Stack from '@/components/primitives/Stack.astro';
+import Grid from '@/components/primitives/Grid.astro';
+import VentureIntro from '@/components/layout/VentureIntro.astro';
+import Button from '@/components/ui/Button.astro';
 import Card from '@/components/ui/Card.astro';
 import Tag from '@/components/ui/Tag.astro';
 import Icon from '@/components/icons/Icon.astro';
@@ -12,7 +15,7 @@ const repos = [
   {
     name: 'cancer-biomarker-discovery',
     description:
-      'End-to-end computational platform for pharmaceutical-grade cancer biomarker discovery.',
+      'An open-source repository exploring computational workflows for candidate cancer biomarker discovery.',
     language: 'Python',
     url: 'https://github.com/famenaghawon/cancer-biomarker-discovery',
     tags: ['bioinformatics', 'machine-learning', 'multi-omics'],
@@ -26,11 +29,11 @@ const repos = [
     tags: ['public-health', 'data-engineering', 'real-time'],
   },
   {
-    name: 'microbiome-analysis-project',
+    name: 'microbiome-analysis',
     description:
       'Computational pipeline for microbiome analysis — differential abundance and community structure.',
     language: 'Python',
-    url: 'https://github.com/famenaghawon/microbiome-analysis-project',
+    url: 'https://github.com/famenaghawon/microbiome-analysis',
     tags: ['bioinformatics', 'data-science'],
   },
   {
@@ -44,7 +47,7 @@ const repos = [
   {
     name: 'drug-response-prediction',
     description:
-      'Advanced Drug Response Prediction & Multi-Omics Platform. Interactive computational biology dashboard with ML integration.',
+      'A research repository exploring computational approaches to drug-response prediction.',
     language: 'Jupyter Notebook',
     url: 'https://github.com/famenaghawon/drug-response-prediction',
     tags: ['machine-learning', 'genomics'],
@@ -65,25 +68,28 @@ const repos = [
   description="Public repositories — computational biology, data science, research pipelines, and engineering work."
   canonical="/open-source/"
 >
-  <Section spacing="md">
-    <Container>
-      <Stack gap="md">
-        <span class="eyebrow">Open Source</span>
-        <h1>Public repositories.</h1>
-        <p class="lead">
-          Research pipelines, data engineering, and engineering work published openly. Browse
-          everything on GitHub.
-        </p>
-        <a href={SITE.author.github} class="github-link" target="_blank" rel="noopener">
-          github.com/famenaghawon →
-        </a>
-      </Stack>
-    </Container>
-  </Section>
+  <VentureIntro
+    eyebrow="OPEN SOURCE / 06"
+    title="Work you can explore."
+    description="Public repositories offer a closer look at the ideas, code and research behind the work—from computational biology to digital commerce."
+    index="06"
+  >
+    <a href={SITE.author.github} class="github-link" target="_blank" rel="noopener noreferrer">
+      Explore GitHub ↗
+    </a>
+  </VentureIntro>
 
   <Section spacing="md">
     <Container>
-      <Stack gap="md" class="repo-list">
+      <div class="repo-intro">
+        <p class="eyebrow">SELECTED REPOSITORIES</p>
+        <h2>Open work, open questions.</h2>
+        <p>
+          Browse the source and documentation for details, limitations and setup. Research
+          repositories are not clinical tools.
+        </p>
+      </div>
+      <Grid cols={2} gap="md">
         {repos.map((repo) => (
           <Card href={repo.url} padding="lg" class="repo-card">
             <Stack gap="sm">
@@ -101,18 +107,59 @@ const repos = [
             </Stack>
           </Card>
         ))}
-      </Stack>
+      </Grid>
+    </Container>
+  </Section>
+  <Section spacing="md" background="surface">
+    <Container>
+      <div class="open-cta">
+        <div>
+          <p class="eyebrow">LET’S CONNECT</p>
+          <h2>Interested in collaborating?</h2>
+        </div>
+        <Button href="/contact" variant="primary" icon="arrow-right">
+          Start a conversation
+        </Button>
+      </div>
     </Container>
   </Section>
 </BaseLayout>
 
 <style>
+  .repo-intro {
+    margin-bottom: 2.5rem;
+  }
+  .repo-intro h2,
+  .open-cta h2 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    margin: 1rem 0;
+  }
+  .repo-intro > p:last-child {
+    color: var(--color-text-secondary);
+    max-width: 65ch;
+    line-height: 1.7;
+  }
+  .open-cta {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  @media (max-width: 700px) {
+    .open-cta {
+      flex-direction: column;
+      align-items: start;
+    }
+  }
+
   .github-link {
     display: inline-block;
     margin-top: var(--space-4);
     font-family: var(--font-mono);
     font-size: var(--fs-sm);
-    color: var(--color-accent-soft);
+    color: var(--color-accent);
     text-decoration: none;
   }
   .github-link:hover {
@@ -156,6 +203,6 @@ const repos = [
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     letter-spacing: var(--ls-wide);
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
   }
 </style>

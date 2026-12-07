@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://savflux.com',
+  server: { allowedHosts: ['.e2b.app'] },
   output: 'server', // <--- THIS MAKES IT DYNAMIC
   adapter: cloudflare({
     imageService: 'compile',

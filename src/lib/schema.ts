@@ -13,11 +13,12 @@ type JsonLd = Record<string, unknown>;
 export function personSchema(): JsonLd {
   const sameAs = [
     ENTITY.person.social.github,
-    ENTITY.person.social.orcid,
+    `https://orcid.org/${ENTITY.person.orcid}`,
     ENTITY.person.social.linkedin,
     ENTITY.person.social.x,
     ENTITY.person.social.youtube,
     ENTITY.person.social.instagram,
+    ENTITY.person.social.tiktok,
   ].filter(Boolean) as string[];
 
   return {
@@ -34,7 +35,7 @@ export function personSchema(): JsonLd {
     url: `${SITE.url}/about/`,
     mainEntityOfPage: `${SITE.url}/about/`,
     email: `mailto:${ENTITY.person.email}`,
-    image: `${SITE.url}/og/about.png`,
+    image: `${SITE.url}/images/about/freedom-portrait.webp`,
     identifier: {
       '@type': 'PropertyValue',
       propertyID: 'ORCID',
@@ -93,7 +94,7 @@ export function organizationSchema(): JsonLd {
     alternateName: ENTITY.primeshieldhub.name,
     url: ENTITY.primeshieldhub.url,
     founder: { '@id': IDS.person },
-    foundingDate: ENTITY.primeshieldhub.founded,
+    ...(ENTITY.primeshieldhub.founded ? { foundingDate: ENTITY.primeshieldhub.founded } : {}),
     description: ENTITY.primeshieldhub.description,
     knowsAbout: [
       'E-Commerce Infrastructure',
@@ -115,7 +116,6 @@ export function profilePageSchema(): JsonLd {
     mainEntity: { '@id': IDS.person },
     about: { '@id': IDS.person },
     dateCreated: ENTITY.savflux.launched + 'T00:00:00Z',
-    dateModified: new Date().toISOString(),
   };
 }
 
@@ -155,15 +155,14 @@ export function projectSchema(params: {
   url: string;
   title: string;
   summary: string;
-  year: number;
   category: string;
   stack: string[];
   liveUrl?: string;
   repoUrl?: string;
 }): JsonLd {
   const projectDates = ENTITY.projects[params.slug as keyof typeof ENTITY.projects];
-  const launched = projectDates?.launched ?? `${params.year}-01-01`;
-  const updated = projectDates?.lastUpdated ?? launched;
+  const launched = projectDates?.launched;
+  const updated = projectDates?.lastUpdated;
 
   const base: JsonLd = {
     '@type': 'SoftwareApplication',
@@ -173,8 +172,8 @@ export function projectSchema(params: {
     description: params.summary,
     applicationCategory: params.category,
     operatingSystem: 'Any',
-    datePublished: launched,
-    dateModified: updated,
+    ...(launched ? { datePublished: launched } : {}),
+    ...(updated ? { dateModified: updated } : {}),
     author: { '@id': IDS.person },
     creator: { '@id': IDS.person },
     publisher: { '@id': IDS.person },

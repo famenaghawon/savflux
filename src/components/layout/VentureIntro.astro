@@ -1,0 +1,95 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  index: string;
+}
+const { eyebrow, title, description, index } = Astro.props;
+---
+
+<section class="intro">
+  <div class="intro-inner">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="intro-description">{description}</p>
+      <slot />
+    </div>
+    <div class="marker" aria-hidden="true">
+      <span>{index}</span>
+      <span>
+        SAVFLUX
+        <br />
+        BUILD · DEVELOP · EXPLORE
+      </span>
+    </div>
+  </div>
+</section>
+<style>
+  .intro {
+    background: radial-gradient(ellipse at 90% 10%, #151c4f, var(--color-bg) 62%);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .intro-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: clamp(5rem, 10vw, 8rem) 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: end;
+  }
+  h1 {
+    font-size: clamp(3.3rem, 6.5vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    max-width: 15ch;
+    margin: 1.5rem 0;
+  }
+  .intro-description {
+    max-width: 57ch;
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+  }
+  .marker {
+    width: 180px;
+    height: 180px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    text-align: center;
+  }
+  .marker span:first-child {
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: -0.08em;
+  }
+  .marker span:last-child {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+  }
+  @media (max-width: 700px) {
+    .intro-inner {
+      grid-template-columns: 1fr;
+    }
+    .marker {
+      width: 110px;
+      height: 110px;
+    }
+    .marker span:first-child {
+      font-size: 2rem;
+    }
+    .marker span:last-child {
+      font-size: 0.45rem;
+    }
+  }
+</style>
